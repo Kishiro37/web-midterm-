@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>掛川花鳥園 Kakegawa Kachoen</title>
+  <!-- Google Fonts 引入優雅中文字型與溫暖日系感字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================
+       1. 全局變數與基礎設定 (Reset & Variables)
+       ========================================== */
+    :root {
+      --primary-color: #386641;       /* 靜岡深綠 */
+      --primary-light: #6a994e;      /* 嫩綠 / 主色 Hover */
+      --secondary-color: #f2e8cf;     /* 溫暖米黃背景 */
+      --accent-color: #bc4749;        /* 亮點紅/花卉色 */
+      --accent-orange: #e76f51;       /* 活力橘 */
+      --bg-light: #fdfbf7;            /* 溫和米白背景 */
+      --card-bg: #ffffff;             /* 卡片純白背景 */
+      --text-dark: #2b2d42;           /* 深色主要文字 */
+      --text-muted: #6c757d;          /* 次要說明文字 */
+      --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 10px 20px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 15px 30px rgba(0, 0, 0, 0.12);
+      --transition-fast: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title-wrapper {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      text-align: center;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 50px;
+      height: 3px;
+      background-color: var(--accent-orange);
+      margin: 8px auto 0;
+      border-radius: 2px;
+      transition: var(--transition-fast);
+    }
+
+    .section-title-wrapper:hover .section-title::after {
+      width: 90px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      letter-spacing: 1px;
+    }
+
+    /* ==========================================
+       2. Navbar (導覽列)
+       ========================================== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 75px;
+      background-color: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-sm);
+      z-index: 1000;
+      transition: var(--transition-fast);
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      transition: var(--transition-fast);
+    }
+
+    .logo:hover {
+      transform: scale(1.03);
+    }
+
+    .logo-img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: var(--transition-fast);
+      position: relative;
+      padding: 6px 0;
+      font-size: 0.98rem;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--accent-orange);
+      transition: var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-color);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 14px !important;
+      border-radius: 20px;
+      background-color: #f2f5f1;
+      font-weight: 600 !important;
+    }
+
+    .social-link:hover {
+      background-color: var(--primary-color) !important;
+      color: white !important;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .social-link::after {
+      display: none !important;
+    }
+
+    /* ==========================================
+       3. Hero Banner (英雄區)
+       ========================================== */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+      margin-top: 0;
+      background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.45)), 
+                  url('期中考圖片/about-03.jpg') center/cover no-repeat;
+      background-attachment: fixed;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 0 20px;
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 700;
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+      text-shadow: 2px 4px 12px rgba(0,0,0,0.6);
+    }
+
+    .hero p {
+      font-size: 1.35rem;
+      margin-bottom: 38px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      text-shadow: 1px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    .btn-hero {
+      display: inline-block;
+      padding: 16px 48px;
+      background-color: var(--accent-orange);
+      color: white;
+      font-size: 1.15rem;
+      font-weight: 600;
+      border-radius: 50px;
+      letter-spacing: 2px;
+      box-shadow: 0 6px 20px rgba(231, 111, 81, 0.4);
+      transition: var(--transition-fast);
+      border: 2px solid transparent;
+    }
+
+    .btn-hero:hover {
+      background-color: transparent;
+      border-color: white;
+      color: white;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    /* ==========================================
+       4. About Section (關於區塊)
+       ========================================== */
+    .about-section {
+      padding: 100px 0;
+      background-color: var(--bg-light);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-img-wrapper {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-img-wrapper img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      transition: var(--transition-fast);
+    }
+
+    .about-img-wrapper:hover img {
+      transform: scale(1.05);
+    }
+
+    .img-placeholder-tag {
+      display: none !important; /* 隱藏左上角檔名標籤 */
+    }
+
+    .about-text-content h3 {
+      font-size: 1.8rem;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .about-text-content p {
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+      text-align: justify;
+    }
+
+    /* ==========================================
+       5. Map Section (園區地圖)
+       ========================================== */
+    .map-section {
+      padding: 100px 0;
+      background-color: #f2f5f1;
+    }
+
+    .map-container {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition-fast);
+    }
+
+    .map-container:hover {
+      box-shadow: var(--shadow-lg);
+    }
+
+    .map-wrapper {
+      width: 100%;
+      height: 100%;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      background-color: #f0f4f1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .map-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: var(--transition-fast);
+    }
+
+    .map-wrapper:hover img {
+      transform: scale(1.02);
+    }
+
+    /* ==========================================
+       6. Activities Section (活動介紹 - Card Grid)
+       ========================================== */
+    .activities-section {
+      padding: 100px 0;
+      background-color: #f7f9f6;
+    }
+
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .activity-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .activity-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .activity-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 450px;
+      overflow: hidden;
+    }
+
+    .activity-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-fast);
+    }
+
+    .activity-card:hover .activity-img-wrapper img {
+      transform: scale(1.08);
+    }
+
+    .activity-info {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .activity-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .activity-desc {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+
+    /* ==========================================
+       7. Tickets Section (票價資訊 + 表單)
+       ========================================== */
+    .tickets-section {
+      padding: 100px 0;
+      background-color: var(--bg-light);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .price-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border-top: 5px solid var(--primary-color);
+      transition: var(--transition-fast);
+    }
+
+    .price-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .price-card.group-card {
+      border-top-color: var(--accent-orange);
+    }
+
+    .price-card h3 {
+      font-size: 1.6rem;
+      color: var(--primary-color);
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .price-card.group-card h3 {
+      color: var(--accent-orange);
+    }
+
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+    }
+
+    .price-table tr {
+      border-bottom: 1px dashed #e9ecef;
+    }
+
+    .price-table td {
+      padding: 10px 0;
+      font-size: 0.98rem;
+    }
+
+    .price-table td:last-child {
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary-color);
+    }
+
+    .price-card.group-card .price-table td:last-child {
+      color: var(--accent-orange);
+    }
+
+    .price-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .reentry-box {
+      background-color: #f1f8f3;
+      border-left: 4px solid var(--primary-color);
+      padding: 16px 20px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 50px;
+      font-size: 0.95rem;
+    }
+
+    /* 表單區塊 Form - 完美收納與防溢出修正 */
+    .booking-form-wrapper {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      box-shadow: var(--shadow-md);
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      overflow: hidden;
+      box-sizing: border-box;
+    }
+
+    .booking-form-wrapper h3 {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .booking-form-wrapper p {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .form-group input, 
+    .form-group select {
+      width: 100%;
+      max-width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #dcdcdc;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: var(--transition-fast);
+      background-color: #fcfcfc;
+      box-sizing: border-box;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    .form-group input:focus, 
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(56, 102, 65, 0.15);
+      background-color: #fff;
+    }
+
+    .btn-submit {
+      padding: 14px 32px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      width: 100%;
+      margin-top: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-submit:hover {
+      background-color: var(--primary-light);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ==========================================
+       8. Footer (頁尾資訊)
+       ========================================== */
+    footer {
+      background-color: var(--primary-color);
+      color: #ffffff;
+      padding: 70px 0 30px;
+    }
+
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 12px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .footer-logo-img {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .footer-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 900px;
+      margin-bottom: 40px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 32px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 6px;
+      letter-spacing: 1px;
+    }
+
+    .info-value {
+      font-size: 0.98rem;
+      color: rgba(255, 255, 255, 0.95);
+      line-height: 1.6;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 24px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ==========================================
+       9. RWD & Keyframes
+       ========================================== */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .about-grid, .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .about-img-wrapper img {
+        height: 320px;
+      }
+      .hero h1 {
+        font-size: 3rem;
+      }
+      .hero p {
+        font-size: 1.15rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+      .navbar .container {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+      }
+      .navbar {
+        height: auto;
+        padding: 10px 0;
+      }
+      .hero {
+        padding-top: 90px;
+      }
+      .nav-links {
+        gap: 12px;
+        font-size: 0.88rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .section-title {
+        font-size: 1.8rem;
+      }
+      .booking-form-wrapper {
+        padding: 24px 16px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- 1. Navbar (導覽列) -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#top" class="logo" title="掛川花鳥園 - 回首頁">
+        <img src="期中考圖片/logo.png" alt="掛川花鳥園 Logo" class="logo-img">
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">關於</a></li>
+        <li><a href="#map">園區地圖</a></li>
+        <li><a href="#activities">活動介紹</a></li>
+        <li><a href="#tickets">票價資訊</a></li>
+        <li><a href="https://www.instagram.com/kakegawa_kachouen/" target="_blank" class="social-link">IG</a></li>
+        <li><a href="https://www.facebook.com/kkekachoen/?locale=zh_TW" target="_blank" class="social-link">FB</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 2. Hero Banner (英雄區) -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>掛川花鳥園</h1>
+      <p>花與鳥的近距離接觸，享受四季花開與鳥兒共舞的動態樂園</p>
+      <a href="#about" class="btn-hero">立即參觀</a>
+    </div>
+  </header>
+
+  <!-- 3. About Section (關於區塊) -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <h2 class="section-title">關於我們</h2>
+        <p class="section-subtitle">About Kakegawa Kachoen</p>
+      </div>
+      
+      <div class="about-grid">
+        <div class="about-img-wrapper">
+          <span class="img-placeholder-tag">about.jpg</span>
+          <img src="期中考圖片/about-04.jpg" alt="掛川花鳥園 溫室花卉與鳥類" onerror="this.src='https://placehold.co/800x520/386641/FFFFFF?text=about.jpg'">
+        </div>
+        <div class="about-text-content">
+          <h3>百花齊放 · 鳥語花香的溫室樂園</h3>
+          <p>掛川花鳥園成立於靜岡縣掛川市，是一座以「花與鳥的近距離接觸」為核心概念的主題樂園。「掛川花鳥園」這個名字，直白地傳達了園區的兩大靈魂——四季綻放的百花，以及在這裡自由生活的多種鳥類。</p>
+          <p>傳統動物園通常將動物與遊客分隔開來，但掛川花鳥園打造了一個體驗式的開放空間。我們相信，透過拉近鳥類與訪客之間的距離，讓大家親手餵食、親眼觀察，能夠激發人們對自然的熱愛與共鳴，因而創造出這個結合大型溫室與戶外自然的動態樂園。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Map Section (園區地圖) -->
+  <section id="map" class="map-section">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <h2 class="section-title">園區地圖</h2>
+        <p class="section-subtitle">Park Guide Map</p>
+      </div>
+
+      <div class="map-container">
+        <div class="map-wrapper">
+          <span class="img-placeholder-tag">map.jpg</span>
+          <img src="期中考圖片/park_map_pc.jpg" alt="掛川花鳥園 園區地圖" onerror="this.src='https://placehold.co/1100x460/b7e4c7/386641?text=Park+Map+Image'">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Activities Section (活動介紹 Card Grid) -->
+  <section id="activities" class="activities-section">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <h2 class="section-title">活動介紹</h2>
+        <p class="section-subtitle">Park Experience & Events</p>
+      </div>
+
+      <div class="activity-grid">
+        <!-- 活動 1 -->
+        <div class="activity-card">
+          <div class="activity-img-wrapper">
+            <span class="img-placeholder-tag">feeding.jpg</span>
+            <img src="期中考圖片/20260204_091535_5bc2aa3e_w640.jpg" alt="親手餵食小鳥與企鵝" onerror="this.src='https://placehold.co/600x400/386641/FFFFFF?text=Feeding+Experience'">
+          </div>
+          <div class="activity-info">
+            <h4 class="activity-title">親手餵食小鳥與企鵝</h4>
+            <p class="activity-desc">只要買份小飼料（100–200 日圓），就能體驗被金太陽鸚鵡包圍、親手餵企鵝或貓頭鷹。</p>
+          </div>
+        </div>
+
+        <!-- 活動 2 -->
+        <div class="activity-card">
+          <div class="activity-img-wrapper">
+            <span class="img-placeholder-tag">birdshow.jpg</span>
+            <img src="期中考圖片/re_fukurou.png" alt="看精彩鳥類表演" onerror="this.src='https://placehold.co/600x400/6a994e/FFFFFF?text=Bird+Show'">
+          </div>
+          <div class="activity-info">
+            <h4 class="activity-title">看精彩鳥類表演</h4>
+            <p class="activity-desc">每日定時演出！看貓頭鷹低空飛過、超聰明鸚鵡解關卡，表演完還能付費合照。</p>
+          </div>
+        </div>
+
+        <!-- 活動 3 -->
+        <div class="activity-card">
+          <div class="activity-img-wrapper">
+            <span class="img-placeholder-tag">shoebill.jpg</span>
+            <img src="期中考圖片/nakama6.png" alt="看鯨頭鸛「雙葉」撒嬌" onerror="this.src='https://placehold.co/600x400/e76f51/FFFFFF?text=Shoebill+Futaba'">
+          </div>
+          <div class="activity-info">
+            <h4 class="activity-title">看鯨頭鸛「雙葉」撒嬌</h4>
+            <p class="activity-desc">平時像雕像一樣不動，飼養員一來就會秒變撒嬌模樣，還能看牠可愛的餵食秀。</p>
+          </div>
+        </div>
+
+        <!-- 活動 4 -->
+        <div class="activity-card">
+          <div class="activity-img-wrapper">
+            <span class="img-placeholder-tag">lotus.jpg</span>
+            <img src="期中考圖片/671cb4cd132032988866b092b95af387-scaled-e1689148517905.jpg" alt="小朋友坐大王蓮花" onerror="this.src='https://placehold.co/600x400/bc4749/FFFFFF?text=Lotus+Ride'">
+          </div>
+          <div class="activity-info">
+            <h4 class="activity-title">小朋友坐大王蓮花（夏季限定）</h4>
+            <p class="activity-desc">每年夏天假日開放 20 公斤以下的小朋友坐在浮在水面上的巨型大王蓮上拍照！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Tickets & Form Section (票價資訊 + 報名表單) -->
+  <section id="tickets" class="tickets-section">
+    <div class="container">
+      <div class="section-title-wrapper">
+        <h2 class="section-title">票價資訊</h2>
+        <p class="section-subtitle">Admission Fees & Reservation</p>
+      </div>
+
+      <!-- 兩格對比卡片 -->
+      <div class="pricing-grid">
+        <!-- 個人票價 -->
+        <div class="price-card">
+          <h3>個人票價</h3>
+          <table class="price-table">
+            <tr>
+              <td>成人（國中生以上）</td>
+              <td>2,000 日圓</td>
+            </tr>
+            <tr>
+              <td>小學生</td>
+              <td>1,000 日圓</td>
+            </tr>
+            <tr>
+              <td>幼兒</td>
+              <td>免費</td>
+            </tr>
+            <tr>
+              <td>長者（65歲以上）※證件證明</td>
+              <td>1,700 日圓</td>
+            </tr>
+            <tr>
+              <td>殘障人士（成人）※手冊證明</td>
+              <td>1,000 日圓</td>
+            </tr>
+            <tr>
+              <td>殘障人士（小學生）※手冊證明</td>
+              <td>500 日圓</td>
+            </tr>
+            <tr>
+              <td>殘障人士陪同者 (限1名)</td>
+              <td>1,000 日圓</td>
+            </tr>
+          </table>
+          <p class="price-note">※ 長者及殘障人士優惠僅限本人使用。<br>※ 上述票價可能會有所變動。</p>
+        </div>
+
+        <!-- 團體票價 -->
+        <div class="price-card group-card">
+          <h3>團體票價（15人以上）</h3>
+          <table class="price-table">
+            <tr>
+              <td>成人（國中生以上）</td>
+              <td>1,800 日圓</td>
+            </tr>
+            <tr>
+              <td>小學生</td>
+              <td>900 日圓</td>
+            </tr>
+            <tr>
+              <td>幼兒</td>
+              <td>免費</td>
+            </tr>
+            <tr>
+              <td>長者（65歲以上）※證件證明</td>
+              <td>1,600 日圓</td>
+            </tr>
+            <tr>
+              <td>殘障人士（成人）※手冊證明</td>
+              <td>900 日圓</td>
+            </tr>
+            <tr>
+              <td>殘障人士（小學生）※手冊證明</td>
+              <td>450 日圓</td>
+            </tr>
+            <tr>
+              <td>殘障人士陪同者 (限1名)</td>
+              <td>900 日圓</td>
+            </tr>
+          </table>
+          <p class="price-note">
+            ※ 長者及殘障人士優惠僅適用於本人。<br>
+            ※ 如需以團體形式入園，請提前透過電話或電子郵件與我們聯繫。<br>
+            （電話：0537-62-6363 受理時間：9:00～17:00）
+          </p>
+        </div>
+      </div>
+
+      <!-- 再次入園說明 -->
+      <div class="reentry-box">
+        <strong>關於再次入園：</strong> 出示票根即可再次入園。（限入園當日有效）
+      </div>
+
+      <!-- Form (報名預約表單) -->
+      <div class="booking-form-wrapper">
+        <h3>團體與活動預約表單</h3>
+        <p>填寫以下資訊，我們將儘速與您聯繫確認入園安排</p>
+        <form onsubmit="event.preventDefault(); alert('預約資訊已成功送出！');">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">姓名</label>
+              <input type="text" id="name" placeholder="請輸入您的姓名" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" placeholder="example@email.com" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="ticket-type">入園類別 / 參觀人數</label>
+              <select id="ticket-type" required>
+                <option value="">-- 請選擇參觀類別 --</option>
+                <option value="individual">個人入園 (14人以下)</option>
+                <option value="group-small">小型團體 (15-30人)</option>
+                <option value="group-large">大型團體 (31人以上)</option>
+                <option value="special">學校/教育機構導覽</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <button type="submit" class="btn-submit">提交預約資訊</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. Footer (頁尾) -->
+  <footer>
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <img src="期中考圖片/logo.png" alt="掛川花鳥園 Logo" class="footer-logo-img">
+      </div>
+      
+      <div class="footer-info">
+        <div class="info-item">
+          <span class="info-label">地址</span>
+          <span class="info-value">436-0024 靜岡縣掛川市南西鄉1517</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">電話號碼</span>
+          <span class="info-value">+81 537-62-6363</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">營業時間</span>
+          <span class="info-value">
+            平日（週一至週五）：09:00～16:30（最後入園 16:00）<br>
+            週末及國定假日：09:00～17:00（最後入園 16:30）
+          </span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">休息日</span>
+          <span class="info-value">每個月的第 2 個星期四</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
